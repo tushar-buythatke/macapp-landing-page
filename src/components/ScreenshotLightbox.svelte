@@ -980,10 +980,17 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .lightbox-dialog,
+    .lightbox-dialog::backdrop,
     .media-stage,
     .icon-btn,
     .ctrl-btn {
       transition: none;
+    }
+
+    .lightbox-dialog,
+    .icon-btn:active {
+      transform: none;
     }
   }
 </style>

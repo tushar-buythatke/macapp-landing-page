@@ -1369,7 +1369,8 @@
     }
 
     .demo-dialog,
-    .demo-dialog.is-closing {
+    .demo-dialog.is-closing,
+    .strip-icon-btn:active {
       transform: none;
     }
 
