@@ -1,0 +1,82 @@
+:root {
+  /* Light editorial gallery surfaces */
+  --bg-canvas: #f7f8fd;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf0fa;
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.9);
+  --bg-cinema: #0d1018;
+
+  /* Distinct hierarchy & vivid Buyhatke cobalt */
+  --ink-primary: #090b12;
+  --ink-secondary: #373e52;
+  --ink-muted: #525a70;
+  --ink-soft: #687188;
+  --ink-inverse: #ffffff;
+
+  --cobalt-vivid: #3730eb;
+  --cobalt-bright: #4e46ff;
+  --cobalt-deep: #251eb8;
+  --cobalt-soft: rgba(55, 48, 235, 0.09);
+  --cobalt-glow: rgba(78, 70, 255, 0.24);
+  --semantic-drop: #087a52;
+  --semantic-drop-soft: rgba(8, 122, 82, 0.1);
+
+  /* Architectural hairlines */
+  --border-hairline: rgba(9, 11, 18, 0.08);
+  --border-subtle: rgba(9, 11, 18, 0.14);
+  --border-strong: rgba(9, 11, 18, 0.24);
+  --border-glass: rgba(255, 255, 255, 0.92);
+
+  /* Actions */
+  --accent-primary: #090b12;
+  --accent-primary-hover: #212536;
+  --accent-focus: #3730eb;
+
+  /* Locally bundled premium variable typography (2 families max) */
+  --font-display:
+    'Plus Jakarta Sans Variable', 'Inter Variable', -apple-system, BlinkMacSystemFont,
+    'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-sans:
+    'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+
+  /* Exempt hero editorial display scale */
+  --text-hero: clamp(2.55rem, 5.2vw, 4.75rem);
+
+  /* Strict 3-size body scale below hero */
+  --text-heading: clamp(2rem, 3.6vw, 3.15rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.875rem;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-wide: 1360px;
+  --gutter: clamp(1.1rem, 3.4vw, 2.75rem);
+  --nav-height: 68px;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-pill: 9999px;
+
+  /* Optical elevation */
+  --shadow-stage:
+    0 1px 2px rgba(9, 11, 18, 0.05),
+    0 24px 56px -18px rgba(42, 46, 118, 0.2),
+    0 52px 104px -32px rgba(55, 48, 235, 0.18);
+  --shadow-glass:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 16px 36px -14px rgba(38, 42, 108, 0.22);
+  --shadow-button:
+    0 1px 2px rgba(55, 48, 235, 0.24),
+    0 14px 28px -10px rgba(55, 48, 235, 0.44);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 620ms;
+}

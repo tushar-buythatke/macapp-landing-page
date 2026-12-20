@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>compare</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#ebebff"/>
+<stop offset="0.200" stop-color="#a995ff"/>
+<stop offset="0.400" stop-color="#6446f3"/>
+<stop offset="0.600" stop-color="#271177"/>
+<stop offset="0.800" stop-color="#6446f3"/>
+<stop offset="1.000" stop-color="#a995ff"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#ebebff"/>
+<stop offset="0.500" stop-color="#a995ff"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#a995ff"/>
+</linearGradient>
+<linearGradient id="ai" x1="0" y1="0" x2="0.45" y2="1">
+<stop offset="0.000" stop-color="#ffffff"/>
+<stop offset="0.333" stop-color="#dafbff"/>
+<stop offset="0.667" stop-color="#86c6ff"/>
+<stop offset="1.000" stop-color="#fafbff"/>
+</linearGradient>
+</defs>
+<path d="M14 31H81V14L118 42L81 68V51H14Z" fill="url(#af)" stroke="url(#ar)" stroke-width="1.6"/>
+<path d="M114 77H47V60L10 87L47 114V97H114Z" fill="url(#ai)" stroke="url(#ar)" stroke-width="1.6"/>
+<path d="M19 35H78" fill="none" stroke="white" stroke-width="2"/>
+<g transform="translate(89 30) scale(0.8)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

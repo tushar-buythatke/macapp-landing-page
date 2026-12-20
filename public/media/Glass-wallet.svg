@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>wallet</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#fffbc1"/>
+<stop offset="0.200" stop-color="#ffd555"/>
+<stop offset="0.400" stop-color="#ff9324"/>
+<stop offset="0.600" stop-color="#9d3703"/>
+<stop offset="0.800" stop-color="#ff9324"/>
+<stop offset="1.000" stop-color="#ffd555"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#fffbc1"/>
+<stop offset="0.500" stop-color="#ffd555"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#ffd555"/>
+</linearGradient>
+<linearGradient id="as" x1="0" y1="0" x2="1" y2="0.13">
+<stop offset="0.000" stop-color="#9d3703"/>
+<stop offset="0.250" stop-color="#ff9324"/>
+<stop offset="0.500" stop-color="#ffd555"/>
+<stop offset="0.750" stop-color="#ff9324"/>
+<stop offset="1.000" stop-color="#9d3703"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-13 64 64)">
+<rect x="21" y="26" width="87" height="50" rx="8" ry="8" fill="#13b783" stroke="url(#ar)" stroke-width="1.3"/>
+</g>
+<rect x="12" y="37" width="101" height="69" rx="14" ry="14" fill="url(#af)" stroke="url(#ar)" stroke-width="1.3"/>
+<rect x="75" y="54" width="44" height="33" rx="11" ry="11" fill="url(#as)" stroke="url(#ar)" stroke-width="1.3"/>
+<circle cx="89" cy="70" r="6" fill="white"/>
+<g transform="translate(25 41) scale(0.97)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

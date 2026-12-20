@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>heart</title>
+<defs>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#ffe8fc"/>
+<stop offset="0.500" stop-color="#ff8dd5"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#ff8dd5"/>
+</linearGradient>
+<linearGradient id="ap" x1="0" y1="0" x2="0.25" y2="1">
+<stop offset="0.000" stop-color="#fff2fe"/>
+<stop offset="0.250" stop-color="#ff8bd5"/>
+<stop offset="0.500" stop-color="#ec1d85"/>
+<stop offset="0.750" stop-color="#a60673"/>
+<stop offset="1.000" stop-color="#ff90cf"/>
+</linearGradient>
+</defs>
+<path d="M64 114Q-8 67 18 32Q36 8 64 33Q94 7 111 34Q132 69 64 114" fill="url(#ap)" stroke="url(#ar)" stroke-width="1.6"/>
+<path d="M21 54Q24 22 49 32" fill="none" stroke="white" stroke-width="5"/>
+<path d="M73 100Q105 74 106 57" fill="none" stroke="#ffe8fc" stroke-width="3"/>
+<g transform="translate(95 32) scale(1)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

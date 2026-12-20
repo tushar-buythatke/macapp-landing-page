@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>deals</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#fffaa1"/>
+<stop offset="0.200" stop-color="#ff9922"/>
+<stop offset="0.400" stop-color="#ff4423"/>
+<stop offset="0.600" stop-color="#b30b31"/>
+<stop offset="0.800" stop-color="#ff4423"/>
+<stop offset="1.000" stop-color="#ff9922"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#fffaa1"/>
+<stop offset="0.500" stop-color="#ff9922"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#ff9922"/>
+</linearGradient>
+<linearGradient id="aw" x1="0" y1="0" x2="0.65" y2="1">
+<stop offset="0.000" stop-color="white"/>
+<stop offset="0.333" stop-color="#fffaa1"/>
+<stop offset="0.667" stop-color="#ff9922"/>
+<stop offset="1.000" stop-color="white"/>
+</linearGradient>
+<linearGradient id="ah" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.000" stop-color="#fff7b1"/>
+<stop offset="0.333" stop-color="#ffaa02"/>
+<stop offset="0.667" stop-color="#ff6032"/>
+<stop offset="1.000" stop-color="#f70500"/>
+</linearGradient>
+</defs>
+<path d="M64 115C20 112 8 69 40 44Q34 55 44 64C40 46 69 38 54 12C96 29 84 57 91 62Q100 56 99 43C125 94 88 115 64 115Z" fill="url(#af)" stroke="url(#ar)" stroke-width="1.6"/>
+<path d="M61 113Q21 104 34 67Q38 83 46 77C42 60 69 55 67 33Q88 56 77 79Q96 78 99 64Q103 108 61 113Z" fill="url(#ah)" stroke="#ffb432" stroke-width="1.6"/>
+<path d="M66 112C40 112 42 86 69 61C64 78 91 89 75 108Z" fill="url(#aw)" stroke="#fff7a1" stroke-width="1.6"/>
+<path d="M61 112Q50 102 64 86Q66 94 71 99Q73 110 61 112Z" fill="#ffffc3" stroke="none" stroke-width="1.6"/>
+<path d="M29 90Q19 66 36 51M61 19Q78 36 55 53" fill="none" stroke="white" stroke-width="2"/>
+<path d="M94 94Q104 83 103 66" fill="none" stroke="#ffb845" stroke-width="2"/>
+<circle cx="34" cy="31" r="3" fill="#ff9030"/>
+<circle cx="44" cy="21" r="1.5" fill="#ffd065"/>
+<g transform="translate(78 35) scale(0.72)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

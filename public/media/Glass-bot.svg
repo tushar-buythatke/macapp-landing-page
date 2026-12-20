@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>bot</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#ebebff"/>
+<stop offset="0.200" stop-color="#a995ff"/>
+<stop offset="0.400" stop-color="#6446f3"/>
+<stop offset="0.600" stop-color="#271177"/>
+<stop offset="0.800" stop-color="#6446f3"/>
+<stop offset="1.000" stop-color="#a995ff"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#ebebff"/>
+<stop offset="0.500" stop-color="#a995ff"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#a995ff"/>
+</linearGradient>
+<linearGradient id="aw" x1="0" y1="0" x2="0.65" y2="1">
+<stop offset="0.000" stop-color="white"/>
+<stop offset="0.333" stop-color="#ebebff"/>
+<stop offset="0.667" stop-color="#a995ff"/>
+<stop offset="1.000" stop-color="white"/>
+</linearGradient>
+</defs>
+<path d="M53 18Q63 57 99 65Q63 73 53 114Q43 73 7 65Q43 57 53 18Z" fill="url(#af)" stroke="url(#ar)" stroke-width="1.6"/>
+<path d="M53 23L54 65L14 65Q45 54 53 23Z" fill="url(#aw)" stroke="none" stroke-width="1.6"/>
+<path d="M94 8Q99 27 118 31Q99 36 94 54Q89 36 70 31Q89 27 94 8Z" fill="url(#aw)" stroke="url(#ar)" stroke-width="1.6"/>
+<g transform="translate(96 95) scale(1.45)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

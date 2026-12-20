@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>tools</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#ebebff"/>
+<stop offset="0.200" stop-color="#a995ff"/>
+<stop offset="0.400" stop-color="#6446f3"/>
+<stop offset="0.600" stop-color="#271177"/>
+<stop offset="0.800" stop-color="#6446f3"/>
+<stop offset="1.000" stop-color="#a995ff"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#ebebff"/>
+<stop offset="0.500" stop-color="#a995ff"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#a995ff"/>
+</linearGradient>
+<linearGradient id="ai" x1="0" y1="0" x2="0.45" y2="1">
+<stop offset="0.000" stop-color="#ffffff"/>
+<stop offset="0.333" stop-color="#dafbff"/>
+<stop offset="0.667" stop-color="#86c6ff"/>
+<stop offset="1.000" stop-color="#fafbff"/>
+</linearGradient>
+</defs>
+<rect x="14" y="14" width="44" height="44" rx="14" ry="14" fill="url(#af)" stroke="url(#ar)" stroke-width="1.3"/>
+<g transform="rotate(9 64 64)">
+<rect x="68" y="10" width="42" height="42" rx="14" ry="14" fill="url(#ai)" stroke="url(#ar)" stroke-width="1.3"/>
+</g>
+<rect x="14" y="69" width="44" height="44" rx="14" ry="14" fill="url(#ai)" stroke="url(#ar)" stroke-width="1.3"/>
+<rect x="69" y="69" width="44" height="44" rx="14" ry="14" fill="url(#af)" stroke="url(#ar)" stroke-width="1.3"/>
+<g transform="translate(26 21) scale(0.84)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

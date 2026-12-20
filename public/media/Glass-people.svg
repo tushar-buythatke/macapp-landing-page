@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>people</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#ffe8fc"/>
+<stop offset="0.200" stop-color="#ff8dd5"/>
+<stop offset="0.400" stop-color="#d3328c"/>
+<stop offset="0.600" stop-color="#870752"/>
+<stop offset="0.800" stop-color="#d3328c"/>
+<stop offset="1.000" stop-color="#ff8dd5"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#ffe8fc"/>
+<stop offset="0.500" stop-color="#ff8dd5"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#ff8dd5"/>
+</linearGradient>
+<linearGradient id="ai" x1="0" y1="0" x2="0.45" y2="1">
+<stop offset="0.000" stop-color="#ffffff"/>
+<stop offset="0.333" stop-color="#dafbff"/>
+<stop offset="0.667" stop-color="#86c6ff"/>
+<stop offset="1.000" stop-color="#fafbff"/>
+</linearGradient>
+</defs>
+<circle cx="88" cy="42" r="19" fill="url(#ai)"/>
+<path d="M51 96C50 53 123 53 119 96Q85 104 51 96Z" fill="url(#ai)" stroke="url(#ar)" stroke-width="1.6"/>
+<circle cx="46" cy="40" r="24" fill="url(#af)"/>
+<path d="M7 101C8 52 85 52 85 101Q46 114 7 101Z" fill="url(#af)" stroke="url(#ar)" stroke-width="1.6"/>
+<g transform="translate(31 25) scale(1.1)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</svg>

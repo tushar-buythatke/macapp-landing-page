@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+.qa-downloads/
+public/downloads/
+.release-manifest.json
+.DS_Store
+.env*

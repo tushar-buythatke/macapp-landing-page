@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linecap="round" stroke-linejoin="round">
+<title>ticket</title>
+<defs>
+<linearGradient id="af" x1="0" y1="0" x2="0.28" y2="1">
+<stop offset="0.000" stop-color="#defcff"/>
+<stop offset="0.200" stop-color="#79ddff"/>
+<stop offset="0.400" stop-color="#2584ff"/>
+<stop offset="0.600" stop-color="#0e36a9"/>
+<stop offset="0.800" stop-color="#2584ff"/>
+<stop offset="1.000" stop-color="#79ddff"/>
+</linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0.000" stop-color="#fff"/>
+<stop offset="0.250" stop-color="#defcff"/>
+<stop offset="0.500" stop-color="#79ddff"/>
+<stop offset="0.750" stop-color="#fff"/>
+<stop offset="1.000" stop-color="#79ddff"/>
+</linearGradient>
+<linearGradient id="aw" x1="0" y1="0" x2="0.65" y2="1">
+<stop offset="0.000" stop-color="white"/>
+<stop offset="0.333" stop-color="#defcff"/>
+<stop offset="0.667" stop-color="#79ddff"/>
+<stop offset="1.000" stop-color="white"/>
+</linearGradient>
+</defs>
+<g transform="rotate(-17 64 64)">
+<path d="M12 33H116V53A11 11 0 0 0 116 75V95H12V75A11 11 0 0 0 12 53Z" fill="url(#af)" stroke="url(#ar)" stroke-width="1.6"/>
+<path d="M85 37v5" fill="none" stroke="white" stroke-width="3"/>
+<path d="M85 49v5" fill="none" stroke="white" stroke-width="3"/>
+<path d="M85 61v5" fill="none" stroke="white" stroke-width="3"/>
+<path d="M85 73v5" fill="none" stroke="white" stroke-width="3"/>
+<path d="M85 85v5" fill="none" stroke="white" stroke-width="3"/>
+<path d="M47 43L52 57L69 59L56 69L60 84L47 75L33 84L37 69L24 59L41 57Z" fill="url(#aw)" stroke="url(#ar)" stroke-width="1.6"/>
+<g transform="translate(103 38) scale(0.8)">
+<path d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10" fill="white" stroke="none" stroke-width="1.6"/>
+</g>
+</g>
+</svg>
