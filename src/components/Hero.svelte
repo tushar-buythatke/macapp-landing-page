@@ -594,7 +594,21 @@
 </script>
 
 <section id="top" class="hero" bind:this={heroEl} style={heroStyle}>
-  <div class="sky" aria-hidden="true"></div>
+  <div class="sky" aria-hidden="true">
+    <div class="sky-track sky-far">
+      <div class="sky-tile"></div>
+      <div class="sky-tile sky-tile-flip"></div>
+      <div class="sky-tile"></div>
+    </div>
+    <div class="sky-track sky-near">
+      <div class="sky-tile"></div>
+      <div class="sky-tile sky-tile-flip"></div>
+      <div class="sky-tile"></div>
+    </div>
+    <div class="sky-light sky-light-blue"></div>
+    <div class="sky-light sky-light-violet"></div>
+    <div class="sky-veil"></div>
+  </div>
   <div class="hero-handoff" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="editorial-header">
@@ -857,58 +871,112 @@
     height: min(1180px, 100%);
     overflow: hidden;
     pointer-events: none;
-    mask-image: linear-gradient(black 54%, transparent 100%);
-    -webkit-mask-image: linear-gradient(black 54%, transparent 100%);
-    transform: translate3d(0, calc(var(--hp) * 28px), 0);
+    background: #c9d9ff;
+    mask-image: linear-gradient(black 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(black 58%, transparent 100%);
+    transform: translate3d(0, calc(var(--hp) * 26px), 0);
     will-change: transform;
   }
 
-  .sky::before,
-  .sky::after {
-    content: '';
+  .sky-track {
     position: absolute;
-    inset: -4%;
+    top: -6%;
+    bottom: -6%;
+    left: 0;
+    display: flex;
+    will-change: transform;
   }
 
-  .sky::before {
-    background: #ccdaff url('/media/sky.webp') center top / cover no-repeat;
+  .sky-tile {
+    flex: 0 0 max(100vw, 1120px);
+    height: 100%;
+    background: url('/media/sky.webp') center top / 100% 100% no-repeat;
   }
 
-  /* Secondary atmospheric light plane for subtle dimensional sky depth */
-  .sky::after {
+  .sky-tile-flip {
+    transform: scaleX(-1.004);
+  }
+
+  .sky-near {
+    top: -12%;
+    bottom: 2%;
+    opacity: 0.4;
+    mix-blend-mode: screen;
+  }
+
+  .sky-light {
+    position: absolute;
+    inset: -18% -16%;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  .sky-light-blue {
     background:
-      radial-gradient(56% 42% at 22% 18%, rgb(255 255 255 / 0.5), transparent 68%),
-      radial-gradient(50% 44% at 78% 24%, rgb(216 204 255 / 0.34), transparent 72%),
-      radial-gradient(48% 36% at 54% 44%, rgb(255 244 218 / 0.24), transparent 70%);
-    transform: translate3d(0, calc(var(--hp) * -12px), 0);
+      radial-gradient(54% 48% at 28% 36%, rgb(96 168 255 / 0.46), transparent 68%),
+      radial-gradient(46% 42% at 74% 58%, rgb(118 112 255 / 0.4), transparent 70%);
+    opacity: 0.72;
+  }
+
+  .sky-light-violet {
+    background:
+      radial-gradient(52% 46% at 72% 28%, rgb(174 134 255 / 0.44), transparent 68%),
+      radial-gradient(48% 40% at 34% 66%, rgb(146 166 255 / 0.34), transparent 72%);
+    opacity: 0.74;
+  }
+
+  .sky-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(64% 46% at 50% 24%, rgb(255 255 255 / 0.46), transparent 74%);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .sky::before {
-      animation: sky-drift-far 26s ease-in-out infinite alternate;
+    .sky-far {
+      animation: sky-cloud-travel 42s linear -6s infinite;
     }
 
-    .sky::after {
-      animation: sky-drift-near 19s ease-in-out infinite alternate;
+    .sky-near {
+      animation: sky-cloud-travel 26s linear -11s infinite;
     }
 
-    @keyframes sky-drift-far {
+    .sky-light-blue {
+      animation: sky-light-shift-a 8s ease-in-out -2s infinite alternate;
+    }
+
+    .sky-light-violet {
+      animation: sky-light-shift-b 10.5s ease-in-out -4.2s infinite alternate;
+    }
+
+    @keyframes sky-cloud-travel {
       from {
-        transform: translate3d(-0.8%, 0, 0) scale(1.015);
+        transform: translate3d(0, 0, 0);
       }
       to {
-        transform: translate3d(1.5%, 1%, 0) scale(1.032);
+        transform: translate3d(-66.666667%, 0, 0);
       }
     }
 
-    @keyframes sky-drift-near {
+    @keyframes sky-light-shift-a {
       from {
-        transform: translate3d(1.2%, calc(var(--hp) * -12px), 0) scale(1);
-        opacity: 0.72;
+        transform: translate3d(-14%, -4%, 0) scale(1.03);
+        opacity: 0.52;
       }
       to {
-        transform: translate3d(-1.4%, calc(var(--hp) * -12px + 1.2%), 0) scale(1.04);
+        transform: translate3d(16%, 6%, 0) scale(1.12);
+        opacity: 0.98;
+      }
+    }
+
+    @keyframes sky-light-shift-b {
+      from {
+        transform: translate3d(15%, 5%, 0) scale(1.1);
         opacity: 0.96;
+      }
+      to {
+        transform: translate3d(-15%, -5%, 0) scale(0.98);
+        opacity: 0.46;
       }
     }
   }
@@ -944,9 +1012,6 @@
     flex-direction: column;
     align-items: center;
     gap: 22px;
-    transform: translate3d(0, calc(var(--hp) * -14px), 0);
-    opacity: calc(1 - var(--hp) * 0.24);
-    will-change: transform, opacity;
   }
 
   .hero-title {
@@ -1647,9 +1712,10 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sky,
-    .sky::before,
-    .sky::after,
-    .hero-copy-stack,
+    .sky-far,
+    .sky-near,
+    .sky-light-blue,
+    .sky-light-violet,
     .player-entrance,
     .player-frame,
     .title-line,
@@ -1660,6 +1726,15 @@
       transform: none !important;
       opacity: 1 !important;
       will-change: auto;
+    }
+
+    .sky-near {
+      opacity: 0.25 !important;
+    }
+
+    .sky-light-blue,
+    .sky-light-violet {
+      opacity: 0.6 !important;
     }
 
     .dock-btn,

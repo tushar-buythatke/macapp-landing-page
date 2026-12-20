@@ -15,11 +15,11 @@ Rebuild with `npm run build` after changes when testing with a static preview se
 
 ## Media and loading behavior
 
-- The hero renders `/media/home.webp` immediately as the high-priority poster and crossfades into the muted 48 fps tour (`/media/tour.mp4` on desktop, `/media/tour-mobile.mp4` at `<= 720px`) after first paint. Under `prefers-reduced-motion: reduce`, video bytes stay deferred until explicit interaction.
+- The hero renders `/media/home.webp` immediately as the high-priority poster and crossfades into the muted 48 fps tour (`/media/tour.mp4` on high-DPI desktop, `/media/tour-mobile.mp4` on 1x desktop and phones) after first paint. Under `prefers-reduced-motion: reduce`, Save-Data, or 2G links, video bytes stay deferred until explicit interaction.
 - The favicon uses `/media/BuyhatkeMark-64.png` and the hero mark uses crisp `/media/BuyhatkeMark-132.webp` / `BuyhatkeMark-198.webp` derivatives (with `BuyhatkeMark-132.png` fallback), keeping `/media/BuyhatkeMark.png` untouched.
 - Keep chapter timestamps in `src/lib/content.ts` aligned with both MP4 files.
 - `DemoDialog` defers attaching its video stream until Watch tour hover/focus or open, reusing the active viewport variant from browser cache with continuous playback and play/pause sync.
-- Below-fold Retina captures in `FeatureGallery` (`public/media/*.webp` and `*-dark.webp`) and `ScreenshotLightbox` load lazily as the visitor approaches `#features` or interacts with the Light/Dark toggle or dock.
+- Below-fold Retina captures in `FeatureGallery` (`EditorialScene` alternating scenes using `public/media/*.webp` and `*-dark.webp`) and `ScreenshotLightbox` load lazily per scene as the visitor scrolls into `#features` or interacts with the shared Light/Dark preview control or scene view cues.
 
 ## Download packaging and verified Vercel release path
 
