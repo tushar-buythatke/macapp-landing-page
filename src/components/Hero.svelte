@@ -883,12 +883,14 @@
     top: -6%;
     bottom: -6%;
     left: 0;
+    width: calc(max(100vw, 1120px) * 3);
     display: flex;
     will-change: transform;
   }
 
   .sky-tile {
-    flex: 0 0 max(100vw, 1120px);
+    flex: 0 0 calc(100% / 3);
+    width: calc(100% / 3);
     height: 100%;
     background: url('/media/sky.webp') center top / 100% 100% no-repeat;
   }
