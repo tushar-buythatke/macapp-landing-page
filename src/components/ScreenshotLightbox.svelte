@@ -145,6 +145,7 @@
           : null;
       resetTransform(false);
       dialog.showModal();
+      dialog.focus({ preventScroll: true });
     } else if (!open && dialog.open) {
       dialog.close();
     }
@@ -536,6 +537,7 @@
 <dialog
   class="lightbox-dialog"
   bind:this={dialogEl}
+  tabindex="-1"
   aria-labelledby="lightbox-title"
   onclose={handleDialogClose}
   onclick={handleBackdropClick}
@@ -688,10 +690,34 @@
     color: var(--ink-inverse);
     box-shadow: 0 36px 96px -20px rgba(8, 10, 18, 0.72);
     overflow: hidden;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition:
+      opacity 220ms var(--ease-calm),
+      transform 240ms var(--ease-calm);
+  }
+
+  @starting-style {
+    .lightbox-dialog[open] {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.988);
+    }
+  }
+
+  .lightbox-dialog:focus,
+  .lightbox-dialog:focus-visible {
+    outline: none;
   }
 
   .lightbox-dialog::backdrop {
     background: radial-gradient(75% 65% at 50% 42%, #181d2c 0%, #090b12 100%);
+    transition: opacity 220ms var(--ease-calm);
+  }
+
+  @starting-style {
+    .lightbox-dialog[open]::backdrop {
+      opacity: 0;
+    }
   }
 
   .lightbox-shell {
@@ -754,21 +780,26 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: var(--radius-pill);
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--ink-inverse);
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.74);
     transition:
       background-color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
   }
 
   .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.11);
+    color: var(--ink-inverse);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.93);
   }
 
   .canvas-viewport {

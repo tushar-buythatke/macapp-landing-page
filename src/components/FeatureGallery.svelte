@@ -86,6 +86,7 @@
   let scrollDir = $state<1 | -1>(1);
   let stageProgress = $state(0);
   let entryProgress = $state(1);
+  let exitProgress = $state(0);
 
   let currentSrc = $state(resolveShot(0, false));
   let previousSrc = $state<string | null>(null);
@@ -532,12 +533,16 @@
       if (reduced || open || vh <= 620 || span <= 0) {
         stageProgress = 0;
         entryProgress = 1;
+        exitProgress = 0;
         return;
       }
 
       const entryStart = vh * 0.9;
       const entryEnd = vh * 0.06;
       entryProgress = Math.max(0, Math.min(1, (entryStart - top) / Math.max(1, entryStart - entryEnd)));
+
+      const exitSpan = Math.max(240, vh * 0.78);
+      exitProgress = top < -span ? Math.max(0, Math.min(1, (-span - top) / exitSpan)) : 0;
 
       if (top > 40) {
         stageProgress = 0;
@@ -606,7 +611,7 @@
   <div
     bind:this={stageEl}
     class={['stage', dark && 'dark']}
-    style={`--tint: ${current.tint}; --sp: ${stageProgress.toFixed(4)}; --entry: ${entryProgress.toFixed(4)}; --dir: ${scrollDir};`}
+    style={`--tint: ${current.tint}; --sp: ${stageProgress.toFixed(4)}; --entry: ${entryProgress.toFixed(4)}; --exit: ${exitProgress.toFixed(4)}; --dir: ${scrollDir};`}
   >
     <div class="inside">
       <div class="copy" aria-live={canAutoPlay ? 'off' : 'polite'}>
@@ -832,7 +837,7 @@
       transparent 10%,
       #f7f8fddd 74%
     );
-    opacity: calc(0.55 + var(--entry, 1) * 0.45);
+    opacity: calc((0.55 + var(--entry, 1) * 0.45) * (1 - var(--exit, 0) * 0.32));
     transition: background-color 0.72s var(--ease-out);
   }
 
@@ -869,9 +874,9 @@
     grid-template-columns: minmax(250px, 24%) minmax(0, 1fr);
     gap: clamp(14px, 2.2svh, 20px) clamp(24px, 3vw, 44px);
     align-items: center;
-    transform: translate3d(0, calc((1 - var(--entry, 1)) * 24px), 0)
-      scale(calc(0.976 + var(--entry, 1) * 0.024));
-    opacity: calc(0.45 + var(--entry, 1) * 0.55);
+    transform: translate3d(0, calc((1 - var(--entry, 1)) * 26px - var(--exit, 0) * 16px), 0)
+      scale(calc(0.974 + var(--entry, 1) * 0.026 - var(--exit, 0) * 0.016));
+    opacity: calc(0.45 + var(--entry, 1) * 0.55 - var(--exit, 0) * 0.22);
     will-change: transform, opacity;
   }
 

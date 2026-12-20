@@ -1,6 +1,6 @@
 <script lang="ts">
   import { DOWNLOAD_OPTIONS, type ResolvedDownloadOption } from '../lib/platform';
-  import { reveal } from '../lib/motion';
+  import { observeReducedMotion } from '../lib/motion';
   import OsIcon from './OsIcon.svelte';
 
   interface Props {
@@ -12,10 +12,59 @@
   let { activeDownload, isMobile, hasDownloads }: Props = $props();
   let detectedId = $derived(!isMobile && activeDownload ? activeDownload.id : null);
 
+  let sectionEl: HTMLElement | undefined = $state();
+  let reducedMotion = $state(false);
+  let scrollEntry = $state(1);
+
   let copyState = $state<'idle' | 'copied' | 'failed'>('idle');
   let copyFeedback = $state('');
   let manualCopyUrl = $state('');
   let copyResetTimer = 0;
+
+  $effect(() => {
+    return observeReducedMotion((isReduced) => {
+      reducedMotion = isReduced;
+      if (isReduced) {
+        scrollEntry = 1;
+      }
+    });
+  });
+
+  // Fluid reversible scroll-linked arrival from Feature Gallery into Downloads.
+  $effect(() => {
+    if (reducedMotion || typeof window === 'undefined') {
+      scrollEntry = 1;
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const node = sectionEl;
+      if (!node) return;
+      const vh = window.innerHeight || 1;
+      const { top } = node.getBoundingClientRect();
+      const start = vh * 0.96;
+      const end = vh * 0.24;
+      scrollEntry = Math.max(0, Math.min(1, (start - top) / Math.max(1, start - end)));
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  });
+
+  let sectionStyle = $derived(reducedMotion ? '--dp: 1;' : `--dp: ${scrollEntry.toFixed(4)};`);
 
   $effect(() => {
     return () => {
@@ -86,11 +135,11 @@
   }
 </script>
 
-<section id="download" class="download-section">
+<section id="download" class="download-section" bind:this={sectionEl} style={sectionStyle}>
   <div class="download-bg" aria-hidden="true"></div>
 
   <div class="container download-inner">
-    <div class="download-header" {@attach reveal()}>
+    <div class="download-header">
       <div class="header-copy">
         <h2 class="section-title">
           <span class="tone-ink">Install Buyhatke</span>
@@ -182,7 +231,7 @@
       </div>
     </div>
 
-    <div class="builds-surface" {@attach reveal(70)}>
+    <div class="builds-surface">
       <ul class="builds-list" aria-label="All desktop preview downloads">
         {#each DOWNLOAD_OPTIONS as option (option.id)}
           <li class="build-item">
@@ -267,6 +316,7 @@
 
 <style>
   .download-section {
+    --dp: 1;
     position: relative;
     padding-block: clamp(3.75rem, 6.5vw, 5.5rem);
     scroll-margin-top: 76px;
@@ -277,7 +327,7 @@
     mask-image: linear-gradient(transparent, black 23%, black 85%, transparent);
     -webkit-mask-image: linear-gradient(transparent, black 23%, black 85%, transparent);
     position: absolute;
-    inset: 0;
+    inset: -24px 0 0;
     z-index: 0;
     pointer-events: none;
     background:
@@ -286,6 +336,9 @@
       radial-gradient(52% 64% at 88% 28%, rgba(255, 200, 228, 0.52), transparent 72%),
       radial-gradient(54% 58% at 32% 92%, rgba(255, 234, 174, 0.52), transparent 72%),
       linear-gradient(180deg, var(--bg-canvas) 0%, #f4f5fc 18%, #f4f5fc 82%, var(--bg-canvas) 100%);
+    transform: translate3d(0, calc((1 - var(--dp, 1)) * -20px), 0);
+    opacity: calc(0.45 + var(--dp, 1) * 0.55);
+    will-change: transform, opacity;
   }
 
   .download-inner {
@@ -299,6 +352,9 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: 20px;
+    transform: translate3d(0, calc((1 - var(--dp, 1)) * 16px), 0);
+    opacity: calc(0.55 + var(--dp, 1) * 0.45);
+    will-change: transform, opacity;
   }
 
   .header-copy {
@@ -428,6 +484,10 @@
       0 1px 2px rgba(9, 11, 18, 0.04),
       0 20px 48px -18px rgba(28, 34, 86, 0.16);
     overflow: hidden;
+    transform: translate3d(0, calc((1 - var(--dp, 1)) * 22px), 0)
+      scale(calc(0.986 + var(--dp, 1) * 0.014));
+    opacity: calc(0.6 + var(--dp, 1) * 0.4);
+    will-change: transform, opacity;
   }
 
   .builds-list {
@@ -666,6 +726,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .download-bg,
+    .download-header,
+    .builds-surface {
+      transform: none !important;
+      opacity: 1 !important;
+      will-change: auto;
+    }
+
     .build-row,
     .build-cta,
     .copy-link-btn,

@@ -785,14 +785,14 @@
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
     transition:
-      opacity 200ms var(--ease-out),
-      transform 220ms var(--ease-out);
+      opacity 220ms var(--ease-calm),
+      transform 260ms var(--ease-calm);
   }
 
   @starting-style {
     .demo-dialog[open] {
       opacity: 0;
-      transform: translate3d(0, 8px, 0) scale(0.988);
+      transform: translate3d(0, 10px, 0) scale(0.985);
     }
   }
 
@@ -973,15 +973,20 @@
     border: 0;
     border-radius: 10px;
     background: transparent;
-    color: #242a40;
+    color: #363d54;
     transition:
       background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
   }
 
   .strip-icon-btn:hover {
-    background: rgb(16 20 44 / 0.07);
+    background: rgb(16 20 44 / 0.065);
     color: #090b12;
+  }
+
+  .strip-icon-btn:active {
+    transform: scale(0.93);
   }
 
   .chapter-bar {

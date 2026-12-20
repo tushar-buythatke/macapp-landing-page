@@ -613,74 +613,81 @@
           fetchpriority="high"
         />
       </picture>
-      <h1 class="hero-title">Shop smarter with Buyhatke</h1>
-      <div class="cta-col">
-        <p class="hero-lead">
-          See how prices change, compare stores and catch a better fare.<br />
-          All in one desktop app.
-        </p>
-        <div class="hero-actions">
-          {#if canDirectDownload && activeDownload}
-            <a class="btn-primary" href={activeDownload.href} download={activeDownload.filename}>
-              <OsIcon name={activeDownload.osIcon} size={18} />
-              <span>{activeDownload.buttonLabel}</span>
-            </a>
-          {:else if isMobile && hasDownloads}
-            <a class="btn-primary" href="#download">
-              <OsIcon name="download" size={18} />
-              <span>Get desktop app</span>
-            </a>
-          {:else if hasDownloads}
-            <a class="btn-primary" href="#download">
-              <OsIcon name="download" size={18} />
-              <span>Choose your platform</span>
-            </a>
-          {:else}
-            <a class="btn-primary" href="#download">
-              <OsIcon name="download" size={18} />
-              <span>Preview platforms</span>
-            </a>
-          {/if}
-
-          <button
-            type="button"
-            class="btn-glass"
-            onpointerenter={() => !constrainedNetwork && onWarmDemo?.()}
-            onfocus={() => !constrainedNetwork && onWarmDemo?.()}
-            onclick={() => handleExpand(currentTime)}
+      <div class="hero-copy-stack">
+        <h1 class="hero-title">
+          <span class="title-mask"><span class="title-line">Shop smarter</span></span>{' '}<span
+            class="title-mask"><span class="title-line title-line-2">with Buyhatke</span></span
           >
-            <OsIcon name="play" size={14} /> Watch tour
-          </button>
-        </div>
-
-        <p class="hero-meta">
-          {#if !hasDownloads}
-            Desktop preview builds for macOS 14+, Windows x64, and Linux.
-            <span class="meta-dot" aria-hidden="true">·</span>
-            <a class="meta-link" href="#download">Platform availability</a>
-          {:else if isMobile}
-            Desktop preview for macOS 14+, Windows x64, and Linux.
-            <span class="meta-dot" aria-hidden="true">·</span>
-            <a class="meta-link" href="#download">See all 4 builds</a>
-          {:else if activeDownload}
-            {activeDownload.previewSummary}
-            {#if activeDownload.sizeLabel}
-              <span class="meta-dot" aria-hidden="true">·</span>
-              <span class="tabular-nums">{activeDownload.sizeLabel}</span>
+        </h1>
+        <div class="cta-col">
+          <p class="hero-lead">
+            See how prices change, compare stores and catch a better fare.<br />
+            All in one desktop app.
+          </p>
+          <div class="hero-actions">
+            {#if canDirectDownload && activeDownload}
+              <a class="btn-primary" href={activeDownload.href} download={activeDownload.filename}>
+                <OsIcon name={activeDownload.osIcon} size={18} />
+                <span>{activeDownload.buttonLabel}</span>
+              </a>
+            {:else if isMobile && hasDownloads}
+              <a class="btn-primary" href="#download">
+                <OsIcon name="download" size={18} />
+                <span>Get desktop app</span>
+              </a>
+            {:else if hasDownloads}
+              <a class="btn-primary" href="#download">
+                <OsIcon name="download" size={18} />
+                <span>Choose your platform</span>
+              </a>
+            {:else}
+              <a class="btn-primary" href="#download">
+                <OsIcon name="download" size={18} />
+                <span>Preview platforms</span>
+              </a>
             {/if}
-            <span class="meta-dot" aria-hidden="true">·</span>
-            <a class="meta-link" href="#download">All platforms</a>
-          {:else}
-            Preview builds for macOS 14+, Windows x64, and Linux.
-            <span class="meta-dot" aria-hidden="true">·</span>
-            <a class="meta-link" href="#download">All platforms</a>
-          {/if}
-        </p>
+
+            <button
+              type="button"
+              class="btn-glass"
+              onpointerenter={() => !constrainedNetwork && onWarmDemo?.()}
+              onfocus={() => !constrainedNetwork && onWarmDemo?.()}
+              onclick={() => handleExpand(currentTime)}
+            >
+              <OsIcon name="play" size={14} /> Watch tour
+            </button>
+          </div>
+
+          <p class="hero-meta">
+            {#if !hasDownloads}
+              Desktop preview builds for macOS 14+, Windows x64, and Linux.
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a class="meta-link" href="#download">Platform availability</a>
+            {:else if isMobile}
+              Desktop preview for macOS 14+, Windows x64, and Linux.
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a class="meta-link" href="#download">See all 4 builds</a>
+            {:else if activeDownload}
+              {activeDownload.previewSummary}
+              {#if activeDownload.sizeLabel}
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span class="tabular-nums">{activeDownload.sizeLabel}</span>
+              {/if}
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a class="meta-link" href="#download">All platforms</a>
+            {:else}
+              Preview builds for macOS 14+, Windows x64, and Linux.
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <a class="meta-link" href="#download">All platforms</a>
+            {/if}
+          </p>
+        </div>
       </div>
     </div>
 
     <!-- Fully framed uncropped 16:10 interactive 48fps tour player -->
     <div id="tour" class="hero-player" bind:this={playerShellEl}>
+      <div class="player-entrance">
       <div class="player-frame">
         <div class="video-viewport">
           <img
@@ -816,6 +823,7 @@
           </button>
         </div>
       </div>
+      </div>
     </div>
   </div>
 </section>
@@ -851,25 +859,56 @@
     pointer-events: none;
     mask-image: linear-gradient(black 54%, transparent 100%);
     -webkit-mask-image: linear-gradient(black 54%, transparent 100%);
-    transform: translate3d(0, calc(var(--hp) * 26px), 0);
+    transform: translate3d(0, calc(var(--hp) * 28px), 0);
     will-change: transform;
   }
 
-  .sky::before {
+  .sky::before,
+  .sky::after {
     content: '';
     position: absolute;
-    inset: -3%;
+    inset: -4%;
+  }
+
+  .sky::before {
     background: #ccdaff url('/media/sky.webp') center top / cover no-repeat;
+  }
+
+  /* Secondary atmospheric light plane for subtle dimensional sky depth */
+  .sky::after {
+    background:
+      radial-gradient(56% 42% at 22% 18%, rgb(255 255 255 / 0.5), transparent 68%),
+      radial-gradient(50% 44% at 78% 24%, rgb(216 204 255 / 0.34), transparent 72%),
+      radial-gradient(48% 36% at 54% 44%, rgb(255 244 218 / 0.24), transparent 70%);
+    transform: translate3d(0, calc(var(--hp) * -12px), 0);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .sky::before {
-      animation: drift 24s ease-in-out infinite alternate;
+      animation: sky-drift-far 26s ease-in-out infinite alternate;
     }
 
-    @keyframes drift {
+    .sky::after {
+      animation: sky-drift-near 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes sky-drift-far {
+      from {
+        transform: translate3d(-0.8%, 0, 0) scale(1.015);
+      }
       to {
-        transform: translate3d(1.4%, 0.8%, 0) scale(1.022);
+        transform: translate3d(1.5%, 1%, 0) scale(1.032);
+      }
+    }
+
+    @keyframes sky-drift-near {
+      from {
+        transform: translate3d(1.2%, calc(var(--hp) * -12px), 0) scale(1);
+        opacity: 0.72;
+      }
+      to {
+        transform: translate3d(-1.4%, calc(var(--hp) * -12px + 1.2%), 0) scale(1.04);
+        opacity: 0.96;
       }
     }
   }
@@ -898,6 +937,13 @@
     text-align: center;
     gap: 22px;
     padding: clamp(32px, 6.2vh, 78px) 0 clamp(38px, 6.2vh, 74px);
+  }
+
+  .hero-copy-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
     transform: translate3d(0, calc(var(--hp) * -14px), 0);
     opacity: calc(1 - var(--hp) * 0.24);
     will-change: transform, opacity;
@@ -909,6 +955,75 @@
     line-height: 1.08;
     letter-spacing: -0.052em;
     color: #080b18;
+  }
+
+  .title-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+
+  .title-line {
+    display: inline-block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .title-line {
+      animation: headline-rise 580ms var(--ease-calm) both;
+    }
+
+    .title-line-2 {
+      animation-delay: 75ms;
+    }
+
+    .hero-lead {
+      animation: hero-settle 500ms var(--ease-calm) 130ms both;
+    }
+
+    .hero-actions {
+      animation: hero-settle 500ms var(--ease-calm) 195ms both;
+    }
+
+    .hero-meta {
+      animation: hero-settle 460ms var(--ease-calm) 255ms both;
+    }
+
+    .player-entrance {
+      animation: tour-arrive 680ms var(--ease-calm) 140ms both;
+    }
+
+    @keyframes headline-rise {
+      from {
+        transform: translate3d(0, 108%, 0);
+      }
+      to {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes hero-settle {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes tour-arrive {
+      from {
+        opacity: 0.78;
+        transform: translate3d(0, 22px, 0) scale(0.986);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
   }
 
   .cta-col {
@@ -1316,8 +1431,12 @@
       height: 54px;
     }
 
-    .editorial-header {
+    .editorial-header,
+    .hero-copy-stack {
       gap: 18px;
+    }
+
+    .editorial-header {
       padding: 28px 0 30px;
     }
 
@@ -1449,8 +1568,12 @@
       padding-top: calc(var(--nav-height) + 0.35rem);
     }
 
-    .editorial-header {
+    .editorial-header,
+    .hero-copy-stack {
       gap: 16px;
+    }
+
+    .editorial-header {
       padding: clamp(16px, 3.5vh, 40px) 0 clamp(20px, 3.8vh, 44px);
     }
 
@@ -1466,8 +1589,12 @@
       padding-bottom: 2rem;
     }
 
-    .editorial-header {
+    .editorial-header,
+    .hero-copy-stack {
       gap: 10px;
+    }
+
+    .editorial-header {
       padding: 8px 0 16px;
     }
 
@@ -1520,8 +1647,16 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sky,
-    .editorial-header,
-    .player-frame {
+    .sky::before,
+    .sky::after,
+    .hero-copy-stack,
+    .player-entrance,
+    .player-frame,
+    .title-line,
+    .hero-lead,
+    .hero-actions,
+    .hero-meta {
+      animation: none !important;
       transform: none !important;
       opacity: 1 !important;
       will-change: auto;
